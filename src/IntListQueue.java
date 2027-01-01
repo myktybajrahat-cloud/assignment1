@@ -1,28 +1,53 @@
-public class IntListQueue implements IntQueue{
+public class IntListQueue implements IntQueue {
     private IntList queue;
+    private IntList.Node tail;
 
-    IntListQueue(){
+    IntListQueue() {
         queue = new IntList();
+        tail = null;
     }
 
     @Override
     public void enqueue(int x) {
+        if (queue.isEmpty()) {
+            queue.addFirst(x);
+            tail = queue.head;
+        } else {
+            IntList.Node newNode = queue.new Node(x, null);
 
+            tail.next = newNode;
+            tail = newNode;
+            queue.size++;
+        }
     }
 
     @Override
     public int dequeue() {
-        return 0;
+        if (empty()) {
+            throw new java.util.NoSuchElementException();
+        }
+
+        int value = queue.removeFirst();
+
+        if (queue.isEmpty()) {
+            tail = null;
+        }
+
+        return value;
     }
 
     @Override
     public int peek() {
-        return 0;
+        if (empty()) {
+            throw new java.util.NoSuchElementException();
+        }
+
+        return queue.get(0);
     }
 
     @Override
     public boolean empty() {
-        return false;
+        return queue.isEmpty();
     }
 
     @Override
