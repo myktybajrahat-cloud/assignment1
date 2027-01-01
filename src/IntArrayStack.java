@@ -1,28 +1,36 @@
-public class IntArrayStack implements IntStack{
+public class IntArrayStack implements IntStack {
     private IntArray stack;
 
-    public IntArrayStack(){
+    public IntArrayStack() {
         stack = new IntArray();
     }
 
     @Override
     public void push(int x) {
-
+        stack.addLast(x);
     }
 
     @Override
     public int pop() {
-        return 0;
+        if (empty()) {
+            throw new java.util.NoSuchElementException();
+        }
+
+        return stack.removeLast();
     }
 
     @Override
     public int peek() {
-        return 0;
+        if (empty()) {
+            throw new java.util.NoSuchElementException();
+        }
+
+        return stack.get(stack.getSize() - 1);
     }
 
     @Override
     public boolean empty() {
-        return false;
+        return stack.isEmpty();
     }
 
     @Override
